@@ -247,21 +247,38 @@ footer {
   #social-grid { grid-template-columns:1fr !important; }
   .copier-grid { grid-template-columns:1fr !important; }
 }
+
+/* Fourthwall launch: responsive product grid and accessible mobile shop navigation. */
+.launch-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.launch-card { padding:1rem; border:1px solid #282828; border-radius:3px; gap:.8rem; min-width:0; }
+.launch-card .cc-title { font-size:clamp(1.35rem,2.4vw,1.9rem); overflow-wrap:anywhere; }
+.launch-card .btn { margin-top:auto; text-align:center; }
+.launch-price { font-size:.95rem; color:var(--off-white); }
+.launch-photo { display:block; width:100%; aspect-ratio:1; object-fit:contain; background:#eae8e4; border-radius:2px; }
+.collection-preview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; align-content:center; }
+.collection-preview a { text-decoration:none; color:var(--off-white); font-size:.86rem; }
+.collection-preview img { display:block; width:100%; aspect-ratio:1; object-fit:contain; background:#eae8e4; margin-bottom:.6rem; }
+a:focus-visible, summary:focus-visible { outline:2px solid #f0ede6; outline-offset:4px; }
+html { scroll-padding-top:95px; }
+@media(max-width:1200px) { nav { padding:1rem 1.5rem; } .nav-links { gap:1.15rem; } }
+@media(max-width:1000px) { nav .nav-links { display:flex; gap:0; } nav .nav-links li:not(:last-child) { display:none; } nav .nav-links .nav-shop { display:inline-block; white-space:nowrap; } .launch-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .launch-grid { grid-template-columns:1fr; } .hero-name { font-size:clamp(3.5rem,21vw,7rem); } .hero { min-height:80svh; padding:7rem 1rem 3rem; } nav { padding:.7rem 1rem; } nav > div > a:nth-child(2) { display:none; } #accessories { grid-template-columns:1fr !important; gap:2rem !important; padding:4rem 1.5rem !important; } .collection-preview { gap:.75rem; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
 </style>
 <script src="https://elfsightcdn.com/platform.js" async></script>
 </head>
 <body>
 
 <!-- Elfsight Announcement Bar -->
-<div class="elfsight-app-a6b1e771-ee54-424e-bddc-0a06d467d4f2" data-elfsight-app-lazy></div>
+
 
 <nav>
   <div style="display:flex; align-items:center; gap:0.8rem;">
-    <a href="https://instagram.com/mcisty.shop" target="_blank" title="Follow @mcisty.shop on Instagram" style="display:flex; align-items:center;">
+    <a href="https://instagram.com/mcisty.shop" target="_blank" rel="noopener" title="Follow @mcisty.shop on Instagram" style="display:flex; align-items:center;">
       <img src="logo.png" alt="MCISTY" style="height:44px; width:44px; object-fit:contain; vertical-align:middle;" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
       <span style="display:none; font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:0.12em; color:var(--off-white);">MCISTY</span>
     </a>
-    <a href="https://instagram.com/mcisty.shop" target="_blank" style="font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gray-light); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='#f0ede6'" onmouseout="this.style.color='#888'">Follow us on Instagram</a>
+    <a href="https://instagram.com/mcisty.shop" target="_blank" rel="noopener" style="font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gray-light); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='#f0ede6'" onmouseout="this.style.color='#888'">Follow us on Instagram</a>
   </div>
   <ul class="nav-links">
     <li><a href="#collections">Collections</a></li>
@@ -269,9 +286,9 @@ footer {
     <li><a href="nma.html">NMA</a></li>
     <li><a href="gradeness.html">Gradeness</a></li>
     <li><a href="#accessories">Mug</a></li>
-    <li><a href="https://mcisty.etsy.com" target="_blank">Etsy</a></li>
+
     <li><a href="#about">About</a></li>
-    <li><a href="https://mcisty.creator-spring.com" target="_blank" class="nav-shop">Shop Now</a></li>
+    <li><a href="https://mcisty-shop.fourthwall.com?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027" target="_blank" rel="noopener" class="nav-shop">Shop Now</a></li>
   </ul>
 </nav>
 
@@ -284,7 +301,7 @@ footer {
   <p style="margin-top:1rem; font-size:0.82rem; letter-spacing:0.18em; color:var(--gray-muted); opacity:0; animation: up 0.9s 0.6s cubic-bezier(.22,1,.36,1) forwards;">Pronounced: <span style="color:var(--gray-light);">Muh-Kiss-Tee</span> &nbsp;&bull;&nbsp; Yes, it means something.</p>
     <p class="hero-tags">#MCISTY &nbsp;&bull;&nbsp; #IYTYK</p>
     <div class="hero-btns">
-      <a href="#collections" class="btn btn-red">Start Your Own Collection</a>
+      <a href="#launch" class="btn btn-red">Start Your Own Collection</a>
       <a href="#collections" class="btn btn-out">Enter the Staff Lounge</a>
     </div>
   </div>
@@ -294,6 +311,16 @@ footer {
   </div>
 </div>
 
+<section class="coll-wrap" id="launch" style="scroll-margin-top:100px">
+  <div class="sec-header"><div><p class="eyebrow">Featured products</p><h2 class="sec-title">Start Here</h2></div><a class="btn btn-out" href="https://mcisty-shop.fourthwall.com?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027">Visit the shop</a></div>
+  <div class="launch-grid">
+    <article class="cc launch-card"><a href="https://mcisty-shop.fourthwall.com/products/due-dates-are-not-decorative?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=homepage_due-dates-are-not-decorative" aria-label="Shop Due Dates Are Not Decorative."><img class="launch-photo" src="https://cdn.fourthwall.com/customizations/sh_c135f8da-b484-4c85-93e2-f181560e2c09/06e86c57-2cc2-47e9-87fa-f0b2cbb62c01.webp" alt="Due Dates Are Not Decorative." loading="lazy" decoding="async"></a><h3 class="cc-title">Due Dates Are Not Decorative.</h3><p class="launch-price">From $30</p><a class="btn btn-red" href="https://mcisty-shop.fourthwall.com/products/due-dates-are-not-decorative?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=homepage_due-dates-are-not-decorative" aria-label="Shop Due Dates Are Not Decorative.">Shop</a></article>
+    <article class="cc launch-card"><a href="https://mcisty-shop.fourthwall.com/products/tell-your-parents-theres-nothing-they-can-do-about-your-grade?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=homepage_tell-your-parents-theres-nothing-they-can-do-about-your-grade" aria-label="Shop Tell Your Parents There's Nothing They Can Do About Your Grade"><img class="launch-photo" src="https://cdn.fourthwall.com/customizations/sh_c135f8da-b484-4c85-93e2-f181560e2c09/6bdf45d5-ad17-4b36-96ff-ea0aabb2f2df.webp" alt="Tell Your Parents There's Nothing They Can Do About Your Grade" loading="lazy" decoding="async"></a><h3 class="cc-title">Tell Your Parents There's Nothing They Can Do About Your Grade</h3><p class="launch-price">From $30</p><a class="btn btn-red" href="https://mcisty-shop.fourthwall.com/products/tell-your-parents-theres-nothing-they-can-do-about-your-grade?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=homepage_tell-your-parents-theres-nothing-they-can-do-about-your-grade" aria-label="Shop Tell Your Parents There's Nothing They Can Do About Your Grade">Shop</a></article>
+    <article class="cc launch-card"><a href="https://mcisty-shop.fourthwall.com/products/i-have-400-students-and-20-minutes?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=homepage_i-have-400-students-and-20-minutes" aria-label="Shop I Have 400 Students and 20 Minutes."><img class="launch-photo" src="https://cdn.fourthwall.com/customizations/sh_c135f8da-b484-4c85-93e2-f181560e2c09/8069fad8-6b85-4fd5-90bc-13d72dbc20d4.webp" alt="I Have 400 Students and 20 Minutes." loading="lazy" decoding="async"></a><h3 class="cc-title">I Have 400 Students and 20 Minutes.</h3><p class="launch-price">From $30</p><a class="btn btn-red" href="https://mcisty-shop.fourthwall.com/products/i-have-400-students-and-20-minutes?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=homepage_i-have-400-students-and-20-minutes" aria-label="Shop I Have 400 Students and 20 Minutes.">Shop</a></article>
+    <article class="cc launch-card"><a href="https://mcisty-shop.fourthwall.com/products/je-ne-suis-pas-dictionnaire?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=homepage_je-ne-suis-pas-dictionnaire" aria-label="Shop Je ne suis pas dictionnaire"><img class="launch-photo" src="https://cdn.fourthwall.com/customizations/sh_c135f8da-b484-4c85-93e2-f181560e2c09/a8d5fde3-e089-451c-a190-c663daafa745.webp" alt="Je ne suis pas dictionnaire" loading="lazy" decoding="async"></a><h3 class="cc-title">Je ne suis pas dictionnaire</h3><p class="launch-price">From $30</p><a class="btn btn-red" href="https://mcisty-shop.fourthwall.com/products/je-ne-suis-pas-dictionnaire?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=homepage_je-ne-suis-pas-dictionnaire" aria-label="Shop Je ne suis pas dictionnaire">Shop</a></article>
+    <article class="cc launch-card"><a href="https://mcisty-shop.fourthwall.com/products/excels-in-a-group-setting-mug?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=homepage_excels-in-a-group-setting-mug" aria-label="Shop Excels in a Group Setting* Mug"><img class="launch-photo" src="https://cdn.fourthwall.com/customizations/sh_c135f8da-b484-4c85-93e2-f181560e2c09/c8e83e53-5a20-40a6-a6fa-7d060d467eb2.webp" alt="Excels in a Group Setting* Mug" loading="lazy" decoding="async"></a><h3 class="cc-title">Excels in a Group Setting* Mug</h3><p class="launch-price">$18</p><a class="btn btn-red" href="https://mcisty-shop.fourthwall.com/products/excels-in-a-group-setting-mug?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=homepage_excels-in-a-group-setting-mug" aria-label="Shop Excels in a Group Setting* Mug">Shop</a></article>
+  </div>
+</section>
 <!-- BANNER: swap src for your actual file name -->
 <div class="banner-wrap">
   <img src="Banner_3_Spring_2.png" alt="MCISTY — Teachers Say It. Wear It. #IYTYK">
@@ -318,7 +345,7 @@ footer {
       <p class="eyebrow">The Collections</p>
       <h2 class="sec-title">What We Make</h2>
     </div>
-    <a href="https://mcisty.creator-spring.com" target="_blank" class="btn btn-out">View All</a>
+    <a href="https://mcisty-shop.fourthwall.com?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027" target="_blank" rel="noopener" class="btn btn-out">View All</a>
   </div>
   <div class="coll-grid">
 
@@ -329,7 +356,7 @@ footer {
       <h3 class="cc-title">Professionally<br>Worded Emotional<br>Damage.</h3>
       <p class="cc-desc">Institutional language. Veteran exhaustion. Statements that only become funny because they sound like they survived three rounds of district approval.</p>
       <p style="color:var(--red); font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; margin-top:0.5rem; margin-bottom:1rem;">First Drop: The Parent Conference Collection</p>
-      <p style="color:var(--gray-light); font-size:0.9rem; line-height:1.8;">Six shirts. Small back-neck MCISTY #IYTYK mark. Quiet enough to pass. Specific enough to belong.</p>
+      <p style="color:var(--gray-light); font-size:0.9rem; line-height:1.8;">Quiet enough to pass. Specific enough to belong.</p>
       <div class="dl" style="margin-top:1rem;">
         <div class="dl-pills">
           <span class="pill">Bold Colors</span>
@@ -339,12 +366,10 @@ footer {
           <span class="pill">No apologies</span>
         </div>
       </div>
-      <a href="https://mcisty.creator-spring.com" target="_blank" class="btn btn-out" style="margin-top:1.5rem;">Hover over any image. Click to shop. Or just click here. We don't waste teacher time.</a>
+      <a href="https://mcisty-shop.fourthwall.com?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027" target="_blank" rel="noopener" class="btn btn-out" style="margin-top:1.5rem;">Explore the shop. We don't waste teacher time.</a>
     </div>
 
-    <div style="background:var(--black); padding:2rem; display:flex; flex-direction:column;">
-      <div class="elfsight-app-ebee07d4-e58d-4ff8-9488-3a221d920684" data-elfsight-app-lazy></div>
-    </div>
+    <div class="collection-preview" style="background:var(--black); padding:1.5rem;"><a href="https://mcisty-shop.fourthwall.com/products/due-dates-are-not-decorative?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=pwed_collection"><img class="" src="https://cdn.fourthwall.com/customizations/sh_c135f8da-b484-4c85-93e2-f181560e2c09/06e86c57-2cc2-47e9-87fa-f0b2cbb62c01.webp" alt="Due Dates Are Not Decorative." loading="lazy" decoding="async"> Due Dates Are Not Decorative.</a><a href="https://mcisty-shop.fourthwall.com/products/tell-your-parents-theres-nothing-they-can-do-about-your-grade?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=pwed_collection"><img class="" src="https://cdn.fourthwall.com/customizations/sh_c135f8da-b484-4c85-93e2-f181560e2c09/6bdf45d5-ad17-4b36-96ff-ea0aabb2f2df.webp" alt="Tell Your Parents There's Nothing They Can Do About Your Grade" loading="lazy" decoding="async"> Tell Your Parents There's Nothing They Can Do About Your Grade</a></div>
 
     <!-- ROW 02 (EVEN): IYTYK narration image LEFT | IYTYK card RIGHT -->
     <div style="background:var(--black); display:flex; flex-direction:column;">
@@ -360,12 +385,12 @@ footer {
       <p class="cc-desc">Different schools. Different districts. Different subjects. Same conversations. The #IYTYK collection is for the teachers who already understand — no explanation required, no translation provided.</p>
       <p style="color:var(--gray-light); font-size:0.9rem; line-height:1.8; margin-top:1rem;">Four shirts. All the moments non-teachers will never fully understand.</p>
       <div style="display:flex; flex-direction:column; gap:0.6rem; margin-top:1.5rem;">
-        <a href="https://mcisty.creator-spring.com/listing/IYTYK1" target="_blank" class="btn btn-out">Admin Never Calls When It's Something Good</a>
-        <a href="https://mcisty.creator-spring.com/listing/IYTYK2" target="_blank" class="btn btn-out">First, Show Me Your Credential</a>
-        <a href="https://mcisty.creator-spring.com/listing/IYTYK3" target="_blank" class="btn btn-out">Lose Your Prep. Then We Talk.</a>
-        <a href="https://mcisty.creator-spring.com/listing/IYTYK4" target="_blank" class="btn btn-out">I Teach For Free. They Pay Me To Grade.</a>
+        <a href="https://mcisty-shop.fourthwall.com/products/admin-never-calls-when-its-something-good?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027" target="_blank" rel="noopener" class="btn btn-out">Admin Never Calls When It's Something Good</a>
+        <a href="https://mcisty-shop.fourthwall.com/products/first-show-me-your-credential?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027" target="_blank" rel="noopener" class="btn btn-out">First, Show Me Your Credential</a>
+        <a href="https://mcisty-shop.fourthwall.com/products/lose-your-prep-then-we-talk?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027" target="_blank" rel="noopener" class="btn btn-out">Lose Your Prep. Then We Talk.</a>
+        <a href="https://mcisty-shop.fourthwall.com/products/i-teach-for-free-they-pay-me-to-grade?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027" target="_blank" rel="noopener" class="btn btn-out">I Teach For Free. They Pay Me To Grade.</a>
       </div>
-      <a href="https://mcisty.creator-spring.com/listing/StaffLounge6" target="_blank" class="cc-link" style="color:var(--red); margin-top:1rem; display:inline-block;">There's No Tired Like Teacher-Tired <span class="arr">&rarr;</span></a>
+      <a href="https://mcisty-shop.fourthwall.com/products/aint-no-tired-like-teacher-tired?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027" target="_blank" rel="noopener" class="cc-link" style="color:var(--red); margin-top:1rem; display:inline-block;">There's No Tired Like Teacher-Tired <span class="arr">&rarr;</span></a>
     </div>
 
     <!-- MISSION BREAK: Full width between row 02 and row 03 -->
@@ -404,10 +429,10 @@ footer {
       <p class="cc-desc">For the counselors who absorb inward so everyone else can keep moving forward. Professionally Contained Emotional Damage.</p>
       <p style="color:var(--gray-light); font-size:0.9rem; line-height:1.8; margin-top:1rem;">Four shirts built for the person in the room who already knows how this ends.</p>
       <div style="display:flex; flex-direction:column; gap:0.6rem; margin-top:1.5rem;">
-        <a href="https://mcisty.creator-spring.com/listing/Counselor1" target="_blank" class="btn btn-out">Not My Alpha</a>
-        <a href="https://mcisty.creator-spring.com/listing/Counselor5" target="_blank" class="btn btn-out">I Saw This Coming Three Semesters Ago</a>
+        <a href="https://mcisty-shop.fourthwall.com/products/not-my-alpha?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027" target="_blank" rel="noopener" class="btn btn-out">Not My Alpha</a>
+        <a href="https://mcisty-shop.fourthwall.com/products/i-saw-this-coming-three-semesters-ago?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027" target="_blank" rel="noopener" class="btn btn-out">I Saw This Coming Three Semesters Ago</a>
       </div>
-      <a href="nma.html" target="_blank" class="cc-link" style="color:var(--red); margin-top:1rem; display:inline-block;">Visit the NMA Collection Page <span class="arr">&rarr;</span></a>
+      <a href="nma.html" target="_blank" rel="noopener" class="cc-link" style="color:var(--red); margin-top:1rem; display:inline-block;">Visit the NMA Collection Page <span class="arr">&rarr;</span></a>
     </div>
 
     <div style="background:var(--black); display:flex; flex-direction:column;">
@@ -415,23 +440,22 @@ footer {
         <img src="nma_counseling.png" alt="Not My Alpha — NMA Counselor Collection MCISTY" style="width:100%; height:auto; display:block; filter:brightness(0.9) contrast(1.05);">
       </div>
       <div style="display:flex; flex-direction:column; gap:0.6rem; padding:1.5rem 2rem;">
-        <a href="https://mcisty.creator-spring.com/listing/Counselor4" target="_blank" class="btn btn-out">I Have Read Your File</a>
-        <a href="https://mcisty.creator-spring.com/listing/Counselor3" target="_blank" class="btn btn-out">I Have 400 Students and 20 Minutes</a>
+        <a href="https://mcisty-shop.fourthwall.com/products/i-have-read-your-file?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027" target="_blank" rel="noopener" class="btn btn-out">I Have Read Your File</a>
+        <a href="https://mcisty-shop.fourthwall.com/products/i-have-400-students-and-20-minutes?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027" target="_blank" rel="noopener" class="btn btn-out">I Have 400 Students and 20 Minutes</a>
       </div>
     </div>
 
     <!-- ROW 04 (EVEN): Dictionary widget LEFT | Dictionary card RIGHT -->
-    <div style="background:var(--black); padding:2rem; display:flex; flex-direction:column;">
-      <div class="elfsight-app-32df6429-e4b1-4c61-abcc-6c0d65cdea3a" data-elfsight-app-lazy></div>
-    </div>
+    <div class="collection-preview" style="background:var(--black); padding:1.5rem; grid-template-columns:1fr;"><a href="https://mcisty-shop.fourthwall.com/products/je-ne-suis-pas-dictionnaire?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=dictionary_collection"><img class="" src="https://cdn.fourthwall.com/customizations/sh_c135f8da-b484-4c85-93e2-f181560e2c09/a8d5fde3-e089-451c-a190-c663daafa745.webp" alt="Je ne suis pas dictionnaire" loading="lazy" decoding="async"> Je ne suis pas dictionnaire</a></div>
 
     <div class="cc">
       <span class="cc-num">04</span>
       <span class="cc-eye">I Am Not Your Dictionary</span>
       <h3 class="cc-title">Multilingual<br>Exhaustion<br>Since 2026.</h3>
       <p class="cc-desc">The language teacher collection: one classroom survival phrase, several languages, zero free translation services.</p>
-      <p style="color:var(--gray-light); font-size:0.9rem; line-height:1.8; margin-top:1rem;">Available in French, Spanish, Mexican Spanish, German, Korean, Chinese, and English.</p>
-      <a href="https://mcisty.creator-spring.com/listing/PasDictionnaire" target="_blank" class="btn btn-out" style="margin-top:1.5rem;">Hover over any image. Click to shop. Or just click here. We don't waste teacher time.</a>
+      <p style="color:var(--gray-light); font-size:0.9rem; line-height:1.8; margin-top:1rem;">Available in French, Spanish, Mexican Spanish, German, Korean, Chinese, Italian, and English.</p>
+      <a href="https://mcisty-shop.fourthwall.com/products/je-ne-suis-pas-dictionnaire?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027" target="_blank" rel="noopener" class="btn btn-out" style="margin-top:1.5rem;">Shop the French shirt</a>
+<div class="dl-pills"><a class="pill" href="https://mcisty-shop.fourthwall.com/products/no-soy-tu-diccionario-mexico?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=dictionary_collection">Spanish (Mexico)</a><a class="pill" href="https://mcisty-shop.fourthwall.com/products/no-soy-tu-diccionario-espana?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=dictionary_collection">Spanish (Spain)</a><a class="pill" href="https://mcisty-shop.fourthwall.com/products/ich-bin-kein-worterbuch?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=dictionary_collection">German</a><a class="pill" href="https://mcisty-shop.fourthwall.com/products/wo-bu-shi-zidian-chinese?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=dictionary_collection">Chinese</a><a class="pill" href="https://mcisty-shop.fourthwall.com/products/naneun-sajeoni-animnida-korean?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=dictionary_collection">Korean</a><a class="pill" href="https://mcisty-shop.fourthwall.com/products/non-sono-il-tuo-dizionario?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=dictionary_collection">Italian</a><a class="pill" href="https://mcisty-shop.fourthwall.com/products/i-am-not-your-dictionary?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027&amp;utm_content=dictionary_collection">English</a></div>
     </div>
 
   </div>
@@ -446,7 +470,7 @@ footer {
     <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,5vw,4rem); line-height:1; margin-bottom:1.5rem;">Friend-sips<br>Optional.</h2>
     <p style="color:var(--gray-light); font-size:1rem; line-height:1.85; margin-bottom:1rem;">The MCISTY signature mug brings the same staff-lounge logic to the only professional development tool teachers actually trust: coffee.</p>
     <p style="color:var(--gray-light); font-size:1rem; line-height:1.85; margin-bottom:2.5rem;">Supporting inclusion, friendship, and belonging.</p>
-    <a href="https://mcisty.creator-spring.com/listing/McistyBBMug" target="_blank" class="btn btn-red">Shop the Mug</a>
+    <a href="https://mcisty-shop.fourthwall.com/products/mcisty-signature-mug?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027" target="_blank" rel="noopener" class="btn btn-red">Shop the Mug</a>
   </div>
   <div>
     <img src="mcisty_mug.jpg" alt="MCISTY Signature Mug" style="width:100%; object-fit:contain; display:block;">
@@ -460,15 +484,10 @@ footer {
   <p style="font-family:'Bebas Neue',sans-serif; font-size:clamp(1.4rem,3vw,2rem); color:var(--off-white); letter-spacing:0.06em; line-height:1.2; margin-bottom:1.5rem;">You've made it this far.</p>
   <p style="color:var(--gray-light); font-size:1rem; line-height:1.95; margin-bottom:1rem;">You must be a teacher, a counselor, or someone definitely in education or education-adjacent. You already know what these shirts mean. You've lived every one of them.</p>
   <p style="color:var(--off-white); font-size:1rem; line-height:1.95; margin-bottom:0.5rem;">MCISTY on Instagram, Facebook, YouTube, TikTok.</p>
-  <p style="color:var(--off-white); font-size:1rem; line-height:1.95; margin-bottom:2rem;">Gradeness on <a href="https://gradeness.substack.com" target="_blank" style="color:var(--red); text-decoration:none; border-bottom:1px solid var(--red);">Substack</a>.</p>
+  <p style="color:var(--off-white); font-size:1rem; line-height:1.95; margin-bottom:2rem;">Gradeness on <a href="https://gradeness.substack.com" target="_blank" rel="noopener" style="color:var(--red); text-decoration:none; border-bottom:1px solid var(--red);">Substack</a>.</p>
   <p style="font-size:0.72rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--red); margin-bottom:3rem;">#MCISTY #IYTYK #PWED #NMA #VUE</p>
 
-  <div style="border-top:1px solid #1e1e1e; padding-top:3rem; margin-top:1rem;">
-    <p style="font-family:'Bebas Neue',sans-serif; font-size:clamp(1.4rem,3vw,2rem); color:var(--off-white); letter-spacing:0.06em; line-height:1.2; margin-bottom:1rem;">Now on Etsy</p>
-    <p style="color:var(--gray-light); font-size:1rem; line-height:1.95; margin-bottom:1rem;">We wear it. But we know wall space is sacred.</p>
-    <p style="color:var(--gray-light); font-size:1rem; line-height:1.95; margin-bottom:2rem;">Posters, prints, and now the Copier Chronicles shirt. The same phrases that belong on a shirt belong on your wall. And sometimes on your back walking out of a staff meeting.</p>
-    <a href="https://mcisty.etsy.com" target="_blank" class="btn btn-out">Shop Everything on Etsy</a>
-  </div>
+
 </div>
 
 <!-- COPIER CHRONICLES SECTION -->
@@ -487,9 +506,9 @@ footer {
         The Copier<br>Has Chosen<br><span style="color:var(--red);">Violence.</span>
       </h2>
       <p style="color:var(--gray-light); font-size:1rem; line-height:1.85; margin-bottom:1rem;">You know the moment. Fifteen minutes before first period. Thirty copies to make. A line forming behind you.</p>
-      <p style="color:var(--gray-light); font-size:1rem; line-height:1.85; margin-bottom:2rem;">MCISTY badge on the front. The verdict on the back. Available in black. Because the copier already took everything else.</p>
+      <p style="color:var(--gray-light); font-size:1rem; line-height:1.85; margin-bottom:2rem;">MCISTY badge on the front. The verdict on the back. Because the copier already took everything else.</p>
       <p style="font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gray-muted); margin-bottom:2rem;">Comfort Colors 1717 &bull; Staff Lounge Wear &bull; Copier Chronicles</p>
-      <a href="https://mcisty.etsy.com" target="_blank" class="btn btn-red">Shop on Etsy</a>
+      <p class="eyebrow">From the archive</p>
     </div>
 
   </div>
@@ -505,7 +524,7 @@ footer {
     <div style="text-align:center;">
       <p style="font-size:0.72rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--red); margin-bottom:1rem;">Find Us On Instagram</p>
       <p style="color:var(--gray-light); font-size:0.95rem; line-height:1.8; margin-bottom:2rem;">You definitely teach.</p>
-      <a href="https://instagram.com/mcisty.shop" target="_blank" class="btn btn-red">Follow @mcisty.shop</a>
+      <a href="https://instagram.com/mcisty.shop" target="_blank" rel="noopener" class="btn btn-red">Follow @mcisty.shop</a>
     </div>
 
     <!-- Facebook Feed Widget -->
@@ -533,8 +552,8 @@ footer {
     <span class="f-sub">Educational Humor &bull; Humorous Teacher Apparel</span>
   </div>
   <div class="f-tags">
-    <a href="https://instagram.com/mcisty.shop" target="_blank" class="f-tag">Instagram</a>
-    <a href="https://mcisty.creator-spring.com" target="_blank" class="f-tag">Shop</a>
+    <a href="https://instagram.com/mcisty.shop" target="_blank" rel="noopener" class="f-tag">Instagram</a>
+    <a href="https://mcisty-shop.fourthwall.com?utm_source=mcisty&amp;utm_medium=site&amp;utm_campaign=launch2027" target="_blank" rel="noopener" class="f-tag">Shop</a>
     <a href="#collections" class="f-tag">Collections</a>
     <span class="f-tag">#MCISTY</span>
     <span class="f-tag">#IYTYK</span>

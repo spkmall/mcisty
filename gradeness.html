@@ -490,6 +490,58 @@
                 padding: 2.5rem 1rem;
             }
         }
+
+        /* Educator's Perspective Project */
+        .epp {
+            background: var(--cream-light);
+            padding: 4.5rem 2rem 5rem;
+            border-top: 1px solid rgba(180, 144, 96, 0.28);
+            scroll-margin-top: 1rem;
+        }
+        .epp-inner { max-width: 1000px; margin: 0 auto; }
+        .epp-intro { max-width: 740px; margin: 0 auto 2.5rem; text-align: center; }
+        .epp-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            line-height: 1.18;
+            font-weight: 400;
+            color: var(--navy);
+            margin-bottom: .75rem;
+        }
+        .epp-tagline { font-style: italic; font-size: 1.18rem; margin-bottom: 1.75rem; }
+        .epp-intro p + p { margin-top: 1rem; }
+        .epp-actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: 1.75rem; }
+        .epp-button {
+            display: inline-flex; justify-content: center; align-items: center;
+            border: 1px solid var(--navy); color: var(--cream-light); background: var(--navy);
+            padding: .8rem 1.2rem; font-family: var(--font-sans); font-weight: 600;
+            font-size: .95rem; text-align: center; text-decoration: none;
+        }
+        .epp-button:hover { background: var(--navy-deep); color: white; }
+        .epp-button-secondary { background: transparent; color: var(--navy); }
+        .epp-button-secondary:hover { background: var(--cream); color: var(--navy-deep); }
+        .epp a:focus-visible, .epp iframe:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
+        .epp-form-shell { max-width: 800px; margin: 0 auto; scroll-margin-top: 1rem; }
+        .epp-form-title { text-align: center; font-weight: 400; font-size: 1.5rem; margin-bottom: .5rem; }
+        .epp-note { font-family: var(--font-sans); font-size: .9rem; text-align: center; margin-bottom: 1rem; color: var(--navy); }
+        .epp-note a { text-decoration: underline; text-underline-offset: .2em; }
+        .epp-frame { display: block; width: 100%; height: 1280px; border: 1px solid rgba(180, 144, 96, 0.35); background: #fff; border-radius: 4px; }
+        .epp-connect { max-width: 800px; margin: 2.5rem auto 0; padding: 2rem; text-align: center; background: var(--navy); color: var(--cream-light); scroll-margin-top: 1rem; }
+        .epp-connect h3 { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 400; margin-bottom: .75rem; }
+        .epp-connect p { max-width: 540px; margin: 0 auto 1rem; }
+        .epp-connect .epp-button { background: var(--cream-light); color: var(--navy); border-color: var(--cream-light); }
+        .epp-connect .epp-button:hover { background: var(--cream); }
+        .epp-connect a:focus-visible { outline-color: var(--cream-light); }
+        .epp-socials { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 1.2rem; margin-top: 1.25rem; font-family: var(--font-sans); font-size: .95rem; }
+        .epp-socials a { text-decoration: underline; text-underline-offset: .25em; }
+        .epp-socials a:hover { color: var(--gold-light); }
+        @media (max-width: 600px) {
+            .epp { padding: 3rem 1rem; }
+            .epp-intro { margin-bottom: 2rem; }
+            .epp-actions { flex-direction: column; align-items: stretch; }
+            .epp-frame { height: 1120px; }
+            .epp-connect { padding: 1.75rem 1rem; }
+        }
     </style>
 </head>
 <body>
@@ -505,6 +557,7 @@
         </div>
         <nav class="top-nav">
             <a href="https://mcisty.com/index.html">Home</a>
+            <a href="#educators-perspective">Share Your Story</a>
             <a href="https://gradeness.substack.com" target="_blank" rel="noopener">Read on Substack</a>
             <a href="https://teacherstore.io/store/gradeness/" target="_blank" rel="noopener">TeacherStore</a>
             <a href="https://www.teacherspayteachers.com/store/gradeness" target="_blank" rel="noopener">TPT</a>
@@ -518,6 +571,41 @@
         <div class="hero-lockup">
             <!-- TODO: Verify filename in J:\My Drive\mcisty-site\ - suggested: gradeness-lockup-horizontal.png -->
             <img src="gradeness-lockup-horizontal.png" alt="Gradeness — Turning Assessment into Alchemy">
+        </div>
+    </section>
+
+
+    <!-- The Educator's Perspective Project -->
+    <section class="epp" id="educators-perspective" aria-labelledby="epp-title">
+        <div class="epp-inner">
+            <div class="epp-intro">
+                <h2 class="epp-title" id="epp-title">The Educator's Perspective Project</h2>
+                <p class="epp-tagline">Every Teacher Has a Story. Every Story Has a Lesson.</p>
+                <p><strong>What do you wish someone had told you before they handed you the keys to your classroom?</strong></p>
+                <p>Gradeness invites educators, past and present, to share the experiences that shaped their professional judgment. Tell us about the decisions you still question, the mistakes you learned from, the unexpected successes, and the moments that changed the way you teach.</p>
+                <p>Your experience may become someone else's lesson.</p>
+                <div class="epp-actions">
+                    <a class="epp-button" href="#share-your-story">Share your story</a>
+                    <a class="epp-button epp-button-secondary" href="#epp-stay-connected">Stay connected</a>
+                </div>
+            </div>
+            <div class="epp-form-shell" id="share-your-story">
+                <h3 class="epp-form-title">Share your story</h3>
+                <p class="epp-note">Participation is voluntary. Please omit student names and other identifying information. Submitting a story does not grant permission to publish it.</p>
+                <p class="epp-note">If you prefer a full-screen experience, <a href="https://docs.google.com/forms/d/e/1FAIpQLSef_0W_39bPHGrC9CUf6nAbDr4EbFtrtS1i_8gZJ7JBYFlBbA/viewform" target="_blank" rel="noopener">open the form in a new tab</a>.</p>
+                <iframe class="epp-frame" src="https://docs.google.com/forms/d/e/1FAIpQLSef_0W_39bPHGrC9CUf6nAbDr4EbFtrtS1i_8gZJ7JBYFlBbA/viewform?embedded=true" title="The Educator's Perspective Project: Share Your Story" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">You can open the form using the link above.</iframe>
+            </div>
+            <aside class="epp-connect" id="epp-stay-connected" aria-labelledby="epp-connect-title">
+                <h3 id="epp-connect-title">Stay connected</h3>
+                <p>Join the Gradeness community for reflections on teaching, educational resources, and updates about the project. Subscribing is optional and separate from sharing a story.</p>
+                <a class="epp-button" href="https://gradeness.substack.com/subscribe" target="_blank" rel="noopener">Subscribe to Gradeness on Substack</a>
+                <div class="epp-socials" aria-label="Follow MCISTY">
+                    <a href="https://instagram.com/mcisty.shop" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://www.facebook.com/1070603546139616" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://www.tiktok.com/@mcisty" target="_blank" rel="noopener">TikTok</a>
+                    <a href="https://www.linkedin.com/company/mcisty/posts/" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+            </aside>
         </div>
     </section>
 
@@ -684,6 +772,8 @@
     <footer class="footer">
         <div class="footer-links">
             <a href="https://mcisty.com/index.html">MC<em>I</em>STY</a>
+            <a href="#educators-perspective">Share Your Story</a>
+            <a href="#epp-stay-connected">Stay Connected</a>
             <a href="https://gradeness.substack.com" target="_blank" rel="noopener">Substack</a>
             <a href="https://teacherstore.io/store/gradeness/" target="_blank" rel="noopener">TeacherStore</a>
             <a href="https://www.teacherspayteachers.com/store/gradeness" target="_blank" rel="noopener">TPT</a>
